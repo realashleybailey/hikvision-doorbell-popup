@@ -1,0 +1,15 @@
+[Unit]
+Description=Hikvision Doorbell Fullscreen Popup Listener
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/doorbell
+EnvironmentFile=/etc/doorbell-popup.env
+ExecStart=/usr/bin/python3 /opt/doorbell/doorbell_popup.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
